@@ -637,8 +637,23 @@ async function start() {
   $('leeren').addEventListener('click', () => { if (A.novaZu) A.novaZu(); A.k.neu(Math.floor(Math.random() * 1e9) + 1); A.k.ereignisse(); A.szene = null; A.spiel = null; freieKammer(); einpassen(); reglerAngleichen(); zuruecksetzen(); $('fuehrung').hidden = true; $('szenenname').textContent = 'freie Kammer'; $('satz').textContent = 'Die Kammer ist leer. Zieh ein Teilchen aus dem Baukasten hinein.'; });
   const stufe = genau => { A.genau = genau; document.body.classList.toggle('einfach', !genau); $('stufe-genau').classList.toggle('an', genau); $('stufe-einfach').classList.toggle('an', !genau); };
   $('stufe-einfach').addEventListener('click', () => stufe(false)); $('stufe-genau').addEventListener('click', () => stufe(true));
-  setInterval(() => fetch('/lebt').catch(() => { }), 5000);
+  // Lebenszeichen nur fuer den lokalen Starter (Atomwerk.exe); auf GitHub Pages gibt es /lebt nicht.
+  if (location.hostname === '127.0.0.1' || location.hostname === 'localhost') setInterval(() => fetch('/lebt').catch(() => { }), 5000);
   requestAnimationFrame(takt);
   oeffneTafel('versuche', ctx);
+  direktLink();
+  addEventListener('hashchange', direktLink);
+}
+
+// Direktlinks wie index.html#radar oeffnen gleich eine Ansicht (fuer README und Demo-Links).
+function direktLink() {
+  const ziel = decodeURIComponent(location.hash.slice(1)).toLowerCase();
+  if (!ziel) return;
+  const knoepfe = { labor: 'nav-labor', licht: 'nav-labor', spektrum: 'nav-spektrum', wanne: 'nav-wanne', radar: 'nav-radar', collider: 'nav-collider', beschleuniger: 'nav-collider' };
+  const tafeln = ['versuche', 'karte', 'jagd', 'kurve', 'modell'];
+  setTimeout(() => {
+    if (knoepfe[ziel]) $(knoepfe[ziel])?.click();
+    else if (tafeln.includes(ziel)) document.querySelector(`nav.haupt [data-tafel="${ziel}"]`)?.click();
+  }, 400);
 }
 start().catch(e => { $('satz').textContent = 'Der Physik-Kern konnte nicht geladen werden: ' + e.message; console.error(e); });

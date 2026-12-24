@@ -1,0 +1,54 @@
+# Baut die Browser-Demo aus dem Quellcode und stellt web/ auf GitHub Pages.
+name: Demo (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+    paths: ["kern/**", "wasm/**", "web/**", "daten/**", "Cargo.toml", "Cargo.lock", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rust mit WebAssembly-Ziel
+        run: |
+          rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+          rustup default stable
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            target
+          key: pages-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'kern/**', 'wasm/**', 'daten/**') }}
+          restore-keys: pages-${{ runner.os }}-
+      - name: Nuklidtabelle erzeugen
+        run: cargo run -q -p werkzeug --release
+      - name: wasm bauen
+        run: |
+          cargo build -p atomwerk_wasm --release --target wasm32-unknown-unknown
+          cp target/wasm32-unknown-unknown/release/atomwerk_wasm.wasm web/atomwerk.wasm
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,10 +1,33 @@
 # Atomwerk
 
+[![Live demo](https://img.shields.io/badge/demo-open%20in%20browser-e8c36a)](https://clean09.github.io/atomwerk/)
+[![Tests](https://github.com/clean09/atomwerk/actions/workflows/test.yml/badge.svg)](https://github.com/clean09/atomwerk/actions/workflows/test.yml)
+[![Demo build](https://github.com/clean09/atomwerk/actions/workflows/pages.yml/badge.svg)](https://github.com/clean09/atomwerk/actions/workflows/pages.yml)
+[![Code: MIT](https://img.shields.io/badge/code-MIT-blue)](LICENSE)
+[![Docs: CC BY 4.0](https://img.shields.io/badge/docs-CC%20BY%204.0-lightgrey)](LICENSE-DOCS.md)
+
+**[▶ Try it in your browser](https://clean09.github.io/atomwerk/)**, no install needed.
+
 An interactive physics playground, from quarks to supernovae. You place nuclei, particles and light in a chamber and watch what really happens: fusion, fission, decay, pair creation, spectral lines, waves, radar echoes. Every reaction keeps energy, momentum, charge, baryon and lepton number exactly, and the numbers come from measured data (IAEA, PDG, NIST). Wherever the program has to simplify, it says so and labels it **Modell** (model) or **Darstellungstrick** (display trick).
 
 Made for the upper grades of school (German Oberstufe) and anyone curious. The interface is in German with English view names; code comments are in German.
 
 ![Critical mass: a chain reaction in uranium](DOKU/oberflaeche-kritische-masse.jpg)
+
+## Jump straight in
+
+| View | Open it |
+| --- | --- |
+| Chamber with ready-made experiments | [https://clean09.github.io/atomwerk/](https://clean09.github.io/atomwerk/) |
+| Light Lab (rays and waves) | [#labor](https://clean09.github.io/atomwerk/#labor) |
+| EM Spectrum | [#spektrum](https://clean09.github.io/atomwerk/#spektrum) |
+| Ripple Tank | [#wanne](https://clean09.github.io/atomwerk/#wanne) |
+| Radar Lab | [#radar](https://clean09.github.io/atomwerk/#radar) |
+| Collider | [#collider](https://clean09.github.io/atomwerk/#collider) |
+| Element Hunt | [#jagd](https://clean09.github.io/atomwerk/#jagd) |
+| Nuclide Chart | [#karte](https://clean09.github.io/atomwerk/#karte) |
+
+Needs a current browser with WebAssembly (tested in Chromium-based browsers, also at phone width). Your Element Hunt collection is stored only in your own browser.
 
 ## What you can do
 
@@ -23,6 +46,8 @@ Made for the upper grades of school (German Oberstufe) and anyone curious. The i
 | ![White light as a wave through a prism](DOKU/wellen-prisma.jpg) | ![Radar polar plot](DOKU/radar-polar.jpg) |
 
 ## Run it
+
+**In the browser:** open the [live demo](https://clean09.github.io/atomwerk/). It is built from the source in this repository on every change to `main`.
 
 **Windows:** download `Atomwerk.exe` from the [latest release](https://github.com/clean09/atomwerk/releases/latest) and start it. It opens the app in your browser; nothing is installed.
 
