@@ -27,6 +27,10 @@ All tests must pass. The full run takes about 15 minutes; while you work, run on
 
 If you changed the interface, rebuild the wasm (see README), serve `web/` and look at the view you changed, also at a phone width of 375 px. Animations must respect `prefers-reduced-motion`.
 
+Please leave `web/atomwerk.wasm` out of your pull request. It is a compiled file that nobody can review, so the maintainer rebuilds it after merging (`git restore web/atomwerk.wasm` undoes your local build).
+
+GitHub runs all tests on every pull request, so you do not have to wait for the full suite on your computer.
+
 ## Pull requests
 
 Describe what changed and why, which tests you ran, and for physics changes the source of your numbers.

@@ -1,0 +1,31 @@
+name: Bug report
+description: Something doesn't work, or the physics looks wrong
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: For a physics problem, please name a source for the value you expected (IAEA, PDG, NIST, a textbook).
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      placeholder: View (e.g. Kammer), scene or particles, energy, what you clicked
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System
+      placeholder: e.g. Windows 11, Atomwerk.exe v0.1.0 / Ubuntu, Firefox
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Error messages
+      description: In the browser, press F12, open "Console" and paste red lines here.
+      render: text
