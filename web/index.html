@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atomwerk</title>
+<link rel="stylesheet" href="css/atomwerk.css">
+<link rel="stylesheet" href="css/wanne.css">
+<link rel="stylesheet" href="css/radar.css">
+<link rel="stylesheet" href="css/beschleuniger.css">
+<link rel="stylesheet" href="css/nova.css">
+<link rel="stylesheet" href="css/jagd.css">
+</head>
+<body class="einfach">
+<canvas id="buehne" aria-label="Kammer mit Teilchen"></canvas>
+
+<header class="kopf">
+  <div class="marke"><b>Atomwerk</b><span id="szenenname">freie Kammer</span><button id="thema-knopf" class="ek-q" hidden aria-label="Erklärung zu diesem Versuch">?</button></div>
+  <nav class="haupt" aria-label="Ansichten">
+    <button data-tafel="versuche">Experiments</button>
+    <button data-tafel="karte">Nuclide Chart</button>
+    <button data-tafel="jagd" title="Elemente-Jagd: alle 118 Elemente selbst erzeugen">Element Hunt</button>
+    <button data-tafel="kurve">Binding Energy</button>
+    <button data-tafel="modell">Standard Model</button>
+    <button id="nav-labor" class="nav-labor">Light Lab</button>
+    <button id="nav-spektrum" class="nav-spektrum">EM Spectrum</button>
+    <button id="nav-wanne" class="nav-wanne" title="Wellenwanne: Wasserwellen, Doppler, Huygens, stehende Wellen">Ripple Tank</button>
+    <button id="nav-radar" class="nav-radar" title="Radar: Rückstreuquerschnitt von Formen, Radargleichung, Radarschirm">Radar Lab</button>
+    <button id="nav-collider" class="nav-collider" title="Collider: neue Teilchen aus Stoßenergie (e⁺e⁻, pp, pp̄), Detektor, R-Verhältnis, Entdeckungen">Collider</button>
+  </nav>
+  <div class="bilanz" id="bilanz" title="Erhaltungsgrößen der Kammer"></div>
+  <div class="stufe" role="group" aria-label="Stufe">
+    <button id="stufe-einfach" class="an">Einfach</button><button id="stufe-genau">Genau</button>
+  </div>
+</header>
+
+<aside class="kasten" aria-label="Baukasten">
+  <div class="kasten-liste" id="kasten"></div>
+  <button class="mehr" data-tafel="modell" title="Alle Teilchen">mehr</button>
+</aside>
+
+<aside class="rechts">
+  <section class="steckbrief" id="steckbrief" hidden></section>
+  <section class="regler" id="regler"></section>
+  <div class="knopfzeile">
+    <button id="pause" class="haupt-knopf">Pause</button>
+    <button id="leeren">Leeren</button>
+    <button id="licht-knopf" title="Lampe und Spektrometer">Licht</button>
+  </div>
+  <section class="licht" id="licht" hidden aria-label="Lampe und Spektrometer">
+    <div class="l-kopf"><b>Spektrometer</b><div class="l-tabs"><button data-m="aus" class="an">vom Gas</button><button data-m="durch">durchgelassen</button></div></div>
+    <canvas id="spektrum"></canvas>
+    <div class="l-info"><span id="l-info"></span><button id="l-leer" class="klein">leeren</button></div>
+    <div class="l-lampe"><label><input type="checkbox" id="l-an"> Lampe an</label><select id="l-art" aria-label="Art der Lampe"><option value="farbe">eine Farbe</option><option value="weiss">alle Farben</option></select></div>
+    <input type="range" id="l-nm" min="0" max="1000" aria-label="Wellenlänge der Lampe">
+    <div class="l-wert" id="l-wert"></div>
+  </section>
+</aside>
+
+<div class="zaehler" id="zaehler" hidden><div class="zahl" id="mev">0,00</div><div class="ein">MeV frei geworden</div></div>
+<div class="kette" id="kette" hidden></div>
+
+<footer class="leiste">
+  <div class="fuehrung" id="fuehrung" hidden></div>
+  <div class="erzaehlung">
+    <div class="satz" id="satz">Zieh ein Teilchen aus dem Baukasten in die Kammer. Ziehst du dabei weiter, wird es abgeschossen.</div>
+    <div class="gl" id="gleichung"></div>
+  </div>
+  <ol class="protokoll" id="protokoll" aria-label="Protokoll"></ol>
+</footer>
+
+<div class="hinweis" id="hinweis" hidden></div>
+<div class="tafel" id="tafel" hidden role="dialog" aria-modal="true">
+  <div class="tafel-kopf"><h2 id="tafel-titel"></h2><button id="tafel-zu" aria-label="Schließen">Schließen</button></div>
+  <div class="tafel-inhalt" id="tafel-inhalt"></div>
+</div>
+<script type="module" src="js/app.js"></script>
+<script type="module" src="js/wanne.js"></script>
+<script type="module" src="js/radar.js"></script>
+<script type="module" src="js/beschleuniger.js"></script>
+</body>
+</html>

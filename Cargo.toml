@@ -1,0 +1,15 @@
+[workspace]
+resolver = "2"
+members = ["kern", "daten/werkzeug", "wasm", "starter"]
+
+[profile.dev]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"

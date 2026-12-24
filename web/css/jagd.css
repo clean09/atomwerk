@@ -1,0 +1,83 @@
+/* Atomwerk: Elemente-Jagd. Zwei ruhige Toene (Nacht, Creme) + eine Knallfarbe (Gold) nur fuer den neuesten Fund. */
+.jg,.jg-fund{--gold:#ffd23f;--nuk:"Segoe UI",sans-serif}/* Mono-Schriften haben keine hochgestellten Ziffern 4-9 */
+.jg{display:flex;flex-direction:column;gap:18px}
+.jg-kopf{display:grid;grid-template-columns:auto 1fr;gap:4px 28px;align-items:end}
+.jg-zahl{display:flex;align-items:flex-end;gap:12px;line-height:.78}
+.jg-zahl b{font:700 clamp(88px,13vw,210px)/.78 var(--rund);letter-spacing:-.06em;color:var(--creme);font-variant-numeric:tabular-nums}
+.jg-zahl span{font:13px/1.25 var(--mono);color:var(--leise);padding-bottom:6px}
+.jg-lead{font:600 16px/1.42 var(--rund);max-width:58ch;padding-bottom:4px}
+.jg-lead em{font-style:normal;color:var(--creme);box-shadow:inset 0 -.38em 0 rgba(62,230,193,.28)}
+.jg-mono{display:block;margin-top:8px;font:12.5px var(--mono);color:var(--leise)}
+.jg-band{grid-column:1/-1;display:grid;grid-template-columns:repeat(118,1fr);gap:2px;height:22px;margin-top:10px}
+.jg-band i{background:var(--kante);border-radius:2px;transform-origin:bottom}
+.jg-band i.hat{background:var(--creme);animation:jg-wachs .5s var(--feder) both}
+.jg-band i:nth-child(10n){height:130%;margin-top:-30%}
+@keyframes jg-wachs{from{transform:scaleY(.2)}}
+
+.jg-haupt{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;align-items:start}
+.jg-ps{display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:repeat(7,auto) 12px repeat(2,auto);gap:3px}
+.jg-z{position:relative;aspect-ratio:1;border-radius:7px;box-shadow:inset 0 0 0 1.5px var(--kante);color:var(--leise);display:grid;place-items:center;
+  transition:transform .18s var(--feder),background .2s;min-width:0}
+.jg-z i{position:absolute;left:4px;top:2px;font:9.5px var(--mono);font-style:normal;opacity:.75}
+@media (max-width:1400px){.jg-z i{display:none}}
+.jg-z b{font:700 clamp(9px,1.25vw,19px)/1 var(--rund);letter-spacing:-.02em}
+.jg-z:hover{transform:scale(1.14);z-index:2;background:var(--tafel2)}
+.jg-z.hat{background:var(--creme);color:#191a4a;box-shadow:none}
+.jg-z.hat:hover{background:#fff}
+.jg-z.neu{background:var(--gold)}
+.jg-z.an{box-shadow:0 0 0 3px var(--bedien);z-index:1}
+.jg-platz{display:grid;place-items:center;font:8px var(--mono);color:var(--leise);opacity:.6;writing-mode:horizontal-tb}
+
+.jg-info{background:var(--tafel2);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.jg-karte{position:relative;width:118px;height:118px;border-radius:22px;box-shadow:inset 0 0 0 2px var(--kante);display:grid;place-items:center;align-content:center;color:var(--leise)}
+.jg-karte.hat{background:var(--creme);color:#191a4a;box-shadow:none}
+.jg-nr{position:absolute;left:12px;top:9px;font:13px var(--mono)}
+.jg-sym{font:700 54px/1 var(--rund);letter-spacing:-.04em}
+.jg-name{font:600 12.5px var(--rund);margin-top:2px}
+.jg-stat{font:700 18px var(--rund)} .jg-stat.fehlt{color:var(--leise)}
+.jg-dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font:12.5px var(--mono)}
+.jg-dl dt{color:var(--leise)} .jg-dl dd{overflow-wrap:anywhere;font:600 13px/1.35 var(--nuk)}
+.jg-gl{color:var(--energie)}
+.jg-klein{font:12px var(--mono);color:var(--leise)}
+.jg-iso{display:flex;flex-wrap:wrap;gap:4px}
+.jg-iso span{font:600 12.5px var(--nuk);background:var(--tafel);border-radius:8px;padding:2px 7px}
+.jg-weg{border-radius:16px;box-shadow:inset 0 0 0 1.5px var(--kante);padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.jg-wegname{align-self:flex-start;font:700 11px var(--mono);letter-spacing:.02em;color:#06382e;background:var(--bedien);border-radius:8px;padding:2px 8px}
+.jg-weg code{font:600 14px/1.35 var(--nuk);color:var(--energie);overflow-wrap:anywhere}
+.jg-weg p{font-size:13.5px;line-height:1.4;color:#e4e2f6}
+.jg-weg .jg-kammer{font-size:12.5px;color:var(--leise)}
+
+.jg-fuss{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center}
+.jg-quelle{flex:1 1 320px;font:11.5px/1.4 var(--mono);color:var(--leise)}
+
+/* Feier beim ersten Fund: Rahmen zeichnet sich, Karte federt herein */
+.jg-fund{position:fixed;left:50%;bottom:172px;z-index:40;display:flex;gap:14px;align-items:center;text-align:left;max-width:min(440px,calc(100vw - 24px));
+  background:var(--tafel);border-radius:22px;padding:10px 18px 10px 10px;box-shadow:0 0 0 2px var(--kante),0 18px 50px rgba(5,5,25,.55);
+  transform:translateX(-50%);animation:jg-rein .55s var(--feder) both;cursor:pointer}
+.jg-fund.weg{animation:jg-raus .35s ease-in both}
+.jg-fsym{position:relative;flex:none;width:64px;height:64px;display:grid;place-items:center;background:var(--creme);color:#191a4a;border-radius:16px}
+.jg-fsym svg{position:absolute;inset:-5px;width:74px;height:74px;overflow:visible}
+.jg-fsym rect{fill:none;stroke:var(--gold);stroke-width:3;stroke-dasharray:240;stroke-dashoffset:240;animation:jg-rahmen 1s .25s ease-out forwards}
+.jg-fsym i{position:absolute;left:7px;top:4px;font:10px var(--mono);font-style:normal}
+.jg-fsym b{font:700 30px/1 var(--rund);letter-spacing:-.03em}
+.jg-ftext{display:flex;flex-direction:column;gap:2px;min-width:0}
+.jg-ftext small{font:11.5px var(--mono);color:var(--gold)}
+.jg-ftext strong{font:700 22px/1.05 var(--rund);letter-spacing:-.02em}
+.jg-ftext code{font:12.5px var(--nuk);color:var(--leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@keyframes jg-rein{from{opacity:0;transform:translate(-50%,18px) scale(.92)}}
+@keyframes jg-raus{to{opacity:0;transform:translate(-50%,-10px) scale(.97)}}
+@keyframes jg-rahmen{to{stroke-dashoffset:0}}
+
+@media (max-width:1000px){.jg-haupt{grid-template-columns:1fr}.jg-kopf{grid-template-columns:1fr}.jg-zahl b{font-size:clamp(84px,24vw,150px)}}
+@media (max-width:760px){
+  .jg{margin:0 -16px;gap:14px}
+  .jg-ps{gap:1.5px;grid-template-rows:repeat(7,auto) 6px repeat(2,auto)}
+  .jg-z{border-radius:3px;box-shadow:inset 0 0 0 1px var(--kante)}
+  .jg-z i,.jg-platz{display:none}
+  .jg-z b{font-size:8.5px;letter-spacing:-.04em}
+  .jg-z:hover{transform:none}
+  .jg-band{gap:1px;height:16px}
+  .jg-lead{font-size:14.5px}
+  .jg-fund{bottom:270px}
+}
+@media (prefers-reduced-motion:reduce){.jg-band i.hat,.jg-fund,.jg-fund.weg{animation:none}.jg-fsym rect{animation:none;stroke-dashoffset:0}.jg-z{transition:none}.jg-z:hover{transform:none}}

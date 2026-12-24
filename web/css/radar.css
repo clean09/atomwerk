@@ -1,0 +1,123 @@
+/* Radar Lab (web/js/radar.js). Bautyp Buehne mit Instrumenten.
+   Farbe 2 + 1: Tiefschwarz-Gruen der Messkammer und Knochenweiss; Phosphor-Limette nur fuer Radar, Echo und RCS-Werte.
+   Tuerkis bleibt die Bedienfarbe des ganzen Atomwerks. */
+body.im-radar .kasten,body.im-radar .rechts,body.im-radar .leiste,body.im-radar .zaehler,body.im-radar .kette,body.im-radar #erklaer,body.im-radar .bilanz,body.im-radar #szenenname,body.im-radar #buehne,body.im-radar .marke .ek-q{display:none!important}
+body.im-radar .tafel{z-index:30}body.im-radar .kopf{z-index:10}
+.nav-radar{position:relative}
+.nav-radar::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent 0 30%,#c8ff4d 30% 34%,transparent 34% 62%,#c8ff4d 62% 64%,transparent 64%);opacity:.8}
+.nav-radar.an{background:#c8ff4d;color:#0f1033}.nav-radar.an::after{display:none}
+
+.radar{--lime:#c8ff4d;--grund:#04080c;--feld:#0a0f14;--linie:#1a2a22;position:fixed;inset:0;z-index:3;background:var(--grund);display:grid;
+  grid-template-columns:minmax(0,1fr) 372px 344px;grid-template-rows:minmax(0,1fr) auto;gap:12px;padding:74px 16px 12px}
+.ra-seite{display:contents}
+.ra-buehne{position:relative;grid-column:1;grid-row:1;border-radius:26px;overflow:hidden;min-height:240px;
+  background:radial-gradient(120% 90% at 62% 58%,#0d1a17 0,#060b0e 55%,#04070a 100%);box-shadow:0 0 0 1.5px var(--linie),0 30px 80px rgba(0,0,0,.5)}
+.ra-cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ra-cv:active{cursor:grabbing}
+.ra-kopf{position:absolute;left:28px;top:22px;right:28px;z-index:2;pointer-events:none;max-width:640px}
+.ra-nr{font:700 11.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--lime)}
+.ra-titel{font:800 clamp(40px,5.4vw,96px)/.88 var(--rund);letter-spacing:-.05em;color:var(--creme);margin:8px 0 10px;text-shadow:0 2px 30px rgba(4,8,12,.9)}
+.ra-titel em{font:italic 400 1em/.88 Georgia,"Times New Roman",serif;letter-spacing:-.03em;color:#b9d6a0}
+.ra-titel.neu{animation:ra-titel .8s cubic-bezier(.2,1,.3,1) both}
+@keyframes ra-titel{from{opacity:0;transform:translateY(.22em)}to{opacity:1;transform:none}}
+.ra-kurz{font:15.5px/1.45 var(--text);color:#e2e6e0;max-width:430px;text-shadow:0 1px 12px rgba(4,8,12,.95)}
+/* die grosse Zahl: RCS in dBsm als Architektur der Buehne */
+.ra-zahl{position:absolute;left:24px;bottom:18px;z-index:2;pointer-events:none}
+.ra-db-zeile{display:flex;align-items:baseline;gap:10px}
+.ra-db{font:800 clamp(56px,8.4vw,150px)/.8 var(--rund);letter-spacing:-.06em;color:var(--lime);font-variant-numeric:tabular-nums;text-shadow:0 0 40px rgba(200,255,77,.18)}
+.ra-db-zeile span{font:700 15px var(--mono);color:var(--lime);opacity:.85}
+.ra-m2{display:block;margin-top:10px;font:600 12px var(--mono);color:rgba(246,241,231,.82);font-variant-numeric:tabular-nums}
+.ra-anteile{position:absolute;right:18px;bottom:16px;z-index:2;width:230px;display:grid;gap:5px;background:rgba(4,8,12,.72);border-radius:14px;padding:10px 12px;box-shadow:inset 0 0 0 1px var(--linie)}
+.ra-an{display:grid;grid-template-columns:64px 1fr 44px;align-items:center;gap:8px;font:600 11.5px var(--mono);color:var(--leise)}
+.ra-an i{height:6px;border-radius:3px;background:#14201b;overflow:hidden}.ra-an u{display:block;height:100%;background:var(--lime);border-radius:3px;transition:width .25s}
+.ra-an b{color:var(--creme);text-align:right;font-variant-numeric:tabular-nums}
+.ra-anteile small{font:11px/1.35 var(--text);color:#8f9a92;margin-top:2px}
+.ra-drehen{position:absolute;right:14px;top:14px;z-index:3}
+
+.ra-k{font:700 12.5px var(--rund);padding:7px 12px;border-radius:999px;background:#101a17;color:var(--leise);box-shadow:inset 0 0 0 1.5px #1f3029;white-space:nowrap}
+.ra-k:hover{color:var(--creme)}
+.ra-k.an{background:var(--bedien);color:#06382e;box-shadow:none}
+
+.ra-instr{grid-column:2;grid-row:1/3;display:flex;flex-direction:column;gap:12px;min-height:0}
+.ra-fig{flex:1 1 0;min-height:0;display:flex;flex-direction:column;background:var(--feld);border-radius:22px;padding:12px 14px;box-shadow:0 0 0 1.5px var(--linie)}
+.ra-fig figcaption{font:600 11.5px var(--mono);color:var(--leise);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px}
+.ra-fig figcaption b{font:800 17px var(--rund);letter-spacing:-.02em;color:var(--creme)}
+.ra-fig figcaption em{font:italic 400 17px Georgia,serif;color:#b9d6a0}
+.ra-polar{flex:1 1 auto;min-height:150px;width:100%;display:block}
+.ra-legende ul{list-style:none;display:grid;gap:2px;font:600 11.5px var(--mono);color:var(--creme);font-variant-numeric:tabular-nums}
+.ra-legende li{display:grid;grid-template-columns:14px minmax(0,1fr) 56px 56px 18px;align-items:center;gap:6px}
+.ra-legende li i{height:3px;border-radius:2px;background:var(--f)}.ra-legende li.ra-lk{color:var(--leise);font-size:10.5px}.ra-legende li.ra-lk i{background:none}
+.ra-legende li span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ra-legende li b{text-align:right;font-weight:600}
+.ra-legende button{color:var(--leise);font:700 14px var(--rund);line-height:1}.ra-legende button:hover{color:var(--creme)}
+.ra-vgl{margin-top:6px}.ra-vgl label{display:flex;align-items:center;gap:8px;font:600 12px var(--text);color:var(--leise)}
+.ra-vgl select{flex:1;min-width:0;background:#101a17;color:var(--creme);border:0;border-radius:10px;padding:6px 8px;font:600 12.5px var(--text);box-shadow:inset 0 0 0 1.5px #1f3029}
+.ra-ppi{flex:1 1 auto;min-height:150px;width:100%;display:block}
+.ra-ascope{flex:none;height:86px;width:100%;display:block;border-radius:10px;margin-top:6px}
+.ra-schirm-knoepfe{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+
+.ra-karte{grid-column:3;grid-row:1/3;overflow-y:auto;background:var(--feld);border-radius:22px;padding:18px 18px 14px;box-shadow:0 0 0 1.5px var(--linie);display:flex;flex-direction:column;gap:12px;min-height:0}
+.ra-gl h2{font:800 26px/1 var(--rund);letter-spacing:-.03em;color:var(--creme)}.ra-gl h2 em{font:italic 400 1em Georgia,serif;color:#b9d6a0}
+.ra-formel{font:600 15px var(--mono);color:var(--creme);display:flex;align-items:center;gap:8px;margin:10px 0 8px}
+.bruch{display:inline-flex;flex-direction:column;text-align:center}.bruch span:first-child{border-bottom:1.5px solid var(--creme);padding:0 4px 2px}.bruch span:last-child{padding-top:2px}
+.ra-gl-regler{display:grid;gap:4px}
+.ra-werte{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:10px 0;border-top:1px solid var(--linie);border-bottom:1px solid var(--linie);margin-top:6px}
+.ra-werte dt{font:600 10.5px var(--mono);letter-spacing:.04em;color:var(--leise)}
+.ra-werte dd{font:700 16px/1.2 var(--mono);color:var(--creme);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ra-werte dd em{font:600 10px var(--mono);color:#ff9a3c;font-style:normal}
+.ra-werte .gut dd{color:var(--lime)}.ra-werte .schlecht dd{color:#ff9a3c}
+.ra-viertel{font:13.5px/1.5 var(--text);color:#d6dbd4;margin-top:8px}.ra-viertel b{color:var(--lime)}
+.ra-reich{width:100%;height:118px;display:block;margin-top:6px}
+.ra-text p{font:14px/1.5 var(--text);color:#d6dbd4;margin-bottom:8px}.ra-text b{color:var(--creme)}
+.ra-pruef{font:12px/1.5 var(--mono);color:#c2c9c0;background:#0f1815;border-radius:12px;padding:9px 11px}.ra-pruef b{color:var(--lime)}
+.ra-pruef:empty{display:none}
+.ra-geschichte{background:#0f1815;border-radius:12px;padding:9px 11px}
+.ra-geschichte summary{font:700 13.5px var(--rund);color:var(--creme);cursor:pointer}
+.ra-geschichte p{font:13.5px/1.5 var(--text);color:#d6dbd4;margin-top:8px}.ra-geschichte b{color:var(--creme)}
+.ra-modell{font:11.5px/1.45 var(--mono);color:#8c978f;margin-top:auto}.ra-modell b{color:var(--leise)}
+
+.ra-leiste{grid-column:1;grid-row:2;background:var(--feld);border-radius:22px;box-shadow:0 0 0 1.5px var(--linie);padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center}
+.ra-chips{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px}
+.ra-chips::-webkit-scrollbar{display:none}
+.ra-chips button{flex:none;font:700 13px var(--rund);padding:7px 13px 7px 10px;border-radius:999px;background:#101a17;color:var(--leise);box-shadow:inset 0 0 0 1.5px #1f3029;white-space:nowrap;transition:background .2s,color .2s}
+.ra-chips button i{font:700 10px var(--mono);font-style:normal;margin-right:7px;opacity:.7}
+.ra-chips button:hover{color:var(--creme)}
+.ra-chips button.an{background:var(--creme);color:#0f1033;box-shadow:none}
+.ra-regler{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;min-width:0}
+.ra-r{display:grid;grid-template-columns:auto auto;gap:0 10px;min-width:170px;flex:1 1 190px;max-width:320px}
+.ra-r[hidden]{display:none}
+.ra-r span{font:600 12px var(--text);color:var(--leise)}.ra-r b{font:700 12px var(--mono);color:var(--creme);text-align:right;white-space:nowrap}
+.ra-r b i{font-style:normal;background:var(--lime);color:#0b1408;border-radius:5px;padding:0 4px;margin-right:3px}
+.ra-r input{grid-column:1/-1;width:100%;accent-color:var(--bedien);height:22px}
+.ra-gl .ra-r{max-width:none}
+.ra-wahl{display:flex;gap:2px;background:#101a17;border-radius:999px;padding:3px;box-shadow:inset 0 0 0 1.5px #1f3029}
+.ra-wahl button{font:700 12px var(--rund);padding:5px 10px;border-radius:999px;color:var(--leise);white-space:nowrap}
+.ra-wahl button.an{background:var(--bedien);color:#06382e}
+.ra-knoepfe{display:flex;gap:6px;align-self:end}
+.ra-pause{background:var(--bedien);color:#06382e;box-shadow:none}
+
+@media (max-width:1360px){
+  .radar{grid-template-columns:minmax(0,1fr) 360px}
+  .ra-seite{display:flex;flex-direction:column;gap:12px;grid-column:2;grid-row:1/3;overflow-y:auto;min-height:0;border-radius:22px}
+  .ra-instr{display:contents}
+  .ra-fig{flex:none}.ra-fig-polar .ra-polar{height:320px;flex:none}.ra-fig-schirm .ra-ppi{height:320px;flex:none}
+  .ra-karte{flex:none;overflow:visible}
+}
+@media (max-width:860px){
+  .radar{display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;padding:104px 8px 16px;gap:10px}
+  .radar::before{content:"";position:fixed;left:0;right:0;top:0;height:100px;background:linear-gradient(var(--grund) 82%,rgba(4,8,12,0));z-index:5;pointer-events:none}
+  .ra-buehne{flex:none;height:min(64vh,560px);border-radius:20px}
+  .ra-kopf{left:16px;top:14px;right:16px}.ra-titel{font-size:40px;margin:4px 0 6px}.ra-kurz{font-size:13.5px;max-width:none}
+  .ra-db{font-size:58px}.ra-zahl{left:14px;bottom:12px}.ra-m2{font-size:11px;max-width:calc(100vw - 50px)}
+  .ra-anteile{display:none}
+  .ra-drehen{top:auto;bottom:96px;right:10px}
+  .ra-leiste{flex:none;grid-template-columns:1fr;padding:10px;order:1}
+  .ra-chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .ra-r{max-width:none}
+  .ra-seite{display:contents}
+  .ra-instr{display:contents}
+  .ra-fig{flex:none;padding:12px;order:2}.ra-fig-polar .ra-polar,.ra-fig-schirm .ra-ppi{height:min(92vw,420px);flex:none}
+  .ra-karte{flex:none;overflow:visible;padding:16px;order:3}
+}
+@media (prefers-reduced-motion:reduce){.ra-titel.neu{animation:none}.ra-chips button{transition:none}.ra-an u{transition:none}}
+/* Navigation: mit dem achten Punkt wird die Leiste zwischen 761 und 1240 px zu breit; dann schiebt sie sich statt die Wortmarke zu ueberdecken */
+@media (min-width:761px) and (max-width:1240px){.kopf .marke{flex:0 1 auto;min-width:128px}.kopf .haupt{min-width:0;flex:0 1 auto;overflow-x:auto;scrollbar-width:none}.kopf .haupt::-webkit-scrollbar{display:none}}

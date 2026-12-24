@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><title>Atomwerk Kern-Test</title>
+<style>body{font:13px/1.35 monospace;background:#fff;color:#111;margin:12px}pre{white-space:pre-wrap}</style></head>
+<body><h3>Atomwerk Kern-Test</h3><pre id="aus">lade ...</pre>
+<script type="module">
+import { ladeKern } from './js/kern.js';
+const aus = document.getElementById('aus');
+const zeilen = [];
+const p = (t) => { zeilen.push(t); aus.textContent = zeilen.join('\n'); };
+setInterval(() => fetch('/lebt').catch(() => {}), 4000); fetch('/lebt').catch(() => {});
+try {
+  const k = await ladeKern();
+  k.neu(42);
+  const kat = k.katalog();
+  p(`Teilchenkatalog: ${kat.length} Eintraege; Nuklidkarte: ${k.karte().length} Nuklide`);
+  const n14 = k.nuklid(6, 8);
+  p(`14C: T1/2 = ${n14.halbwertszeit.toExponential(3)} s, Zerfall ${n14.zerfaelle[0].art}, Q = ${n14.zerfaelle[0].q.toFixed(4)} MeV`);
+  const h = k.huelle(24, 28);
+  p(`Cr: ${h.konfiguration}`);
+  const v = k.vorschau([1, 2], [1, 1], 0.5);
+  p(`Vorschau d + t bei 0,5 MeV: Barriere ${v.kanaele[0]?.barriere.toFixed(3)} MeV`);
+  for (const kn of v.kanaele.slice(0, 4)) p('   ' + kn.gleichung + `  (Anteil ${(kn.anteil*100).toFixed(1)} %, ${kn.herkunft.art})`);
+  const bk = k.bindungskurve();
+  p(`Bindungskurve: ${bk.punkte.length} Punkte, Maximum bei ${bk.maximum.name} (${bk.maximum.B_je_Nukleon_MeV} MeV/Nukleon)`);
+  for (const id of ['pp_kette', 'cno', 'triple_alpha']) {
+    const f = k.fuehrung(id);
+    p(`Fuehrung ${f.titel}:`);
+    for (const s of f.schritte) p(`   ${s.schritt}. ${s.reaktion}`);
+  }
+  const szenen = k.szenen();
+  for (const s of szenen) {
+    p(`\n=== ${s.name} (${s.id}) ===`);
+    const r = k.ladeSzene(s.id);
+    if (r.typ === 'quark') {
+      k.quarkNeu('p');
+      let q = k.quark();
+      for (let i = 0; i < 40 && q.fragmente.length === 0; i++) { k.quarkGluon(); q = k.quarkZiehe(0, 0.05); }
+      p(`   ${q.protokoll.join('\n   ')}`);
+      p(`   Fragmente: ${q.fragmente.map(f => f.name).join(', ')}; Ladung ${q.ladung_gesamt}, Baryonenzahl ${q.baryonenzahl_gesamt}`);
+      continue;
+    }
+    let gezeigt = 0, summe = 0;
+    for (let i = 0; i < 20; i++) {
+      k.schritt(100);
+      const ex = k.exportiere();
+      for (const e of k.ereignisse()) { summe++; if (gezeigt < 6) { p('   ' + e.gleichung + `   [${e.austausch ?? '-'}; ${e.herkunft.art}]`); gezeigt++; } }
+      if (i === 19) p(`   Koerper: ${ex.anzahl}`);
+    }
+    const b = k.bilanz();
+    p(`   Ereignisse: ${summe}; Ladung ${b.ladung.ist}/${b.ladung.soll}; Baryonenzahl ${b.baryonenzahl.ist}/${b.baryonenzahl.soll}; Energieabweichung ${b.energie_mev.abweichung.toExponential(2)} MeV; erhalten: ${b.erhalten}`);
+  }
+  p('\nFERTIG');
+  window.testErgebnis = 'FERTIG';
+} catch (e) { p('FEHLER: ' + e + '\n' + (e.stack || '')); window.testErgebnis = 'FEHLER'; }
+</script></body></html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Atomwerk – Stilprobe 2</title>
+<style>
+:root{
+  --nacht:#0f1033; --tafel:#191a4a; --kante:#2c2e75; --creme:#f6f1e7; --leise:#a9a8d6;
+  --bedien:#3ee6c1; --proton:#ff5a5f; --neutron:#8fa3c8; --elektron:#ffd23f; --energie:#fff4b8;
+  --rund:"Bahnschrift","Segoe UI Variable Display","Arial Rounded MT Bold",sans-serif;
+  --text:"Segoe UI Variable Text","Segoe UI",sans-serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:var(--nacht);color:var(--creme);font-family:var(--text);overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.kopf{position:fixed;left:24px;top:18px;display:flex;align-items:baseline;gap:12px}
+.kopf b{font:700 30px/1 var(--rund);letter-spacing:-.02em}
+.kopf span{font:13px var(--mono);color:var(--leise)}
+.zaehler{position:fixed;right:28px;top:14px;text-align:right}
+.zaehler .zahl{font:700 clamp(40px,6vw,84px)/1 var(--rund);color:var(--energie);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.zaehler .ein{font:14px var(--mono);color:var(--leise)}
+.kasten{position:fixed;left:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;
+  background:var(--tafel);border-radius:26px;padding:12px;box-shadow:0 0 0 2px var(--kante)}
+.kasten button{width:52px;height:52px;border-radius:50%;border:0;cursor:grab;position:relative;
+  font:700 22px var(--rund);color:#fff;transition:transform .18s cubic-bezier(.3,1.6,.5,1)}
+.kasten button:hover,.kasten button:focus-visible{transform:scale(1.14);outline:0}
+.kasten button::after{content:"";position:absolute;left:20%;top:14%;width:26%;height:20%;border-radius:50%;background:#fff;opacity:.45}
+.kasten small{font:11px var(--mono);color:var(--leise);text-align:center}
+.b-p{background:radial-gradient(circle at 64% 68%,#c93a4a 0 46%,transparent 47%),var(--proton)}
+.b-n{background:radial-gradient(circle at 64% 68%,#6278a3 0 46%,transparent 47%),var(--neutron)}
+.b-e{background:var(--elektron);color:#5a4300!important;width:34px!important;height:34px!important;margin:0 auto;font-size:18px!important}
+.b-g{background:var(--energie);color:#6b5a00!important;width:34px!important;height:34px!important;margin:0 auto;font-size:16px!important}
+.leiste{position:fixed;left:104px;right:24px;bottom:18px;background:var(--tafel);border-radius:26px;
+  box-shadow:0 0 0 2px var(--kante);padding:16px 22px;display:grid;grid-template-columns:1fr auto;gap:8px 28px;align-items:center}
+.satz{font:600 clamp(17px,1.7vw,24px)/1.3 var(--rund);min-height:2.6em}
+.satz em{font-style:normal;color:var(--bedien)}
+.gl{font:600 clamp(16px,1.5vw,22px) var(--mono);display:flex;align-items:center;gap:10px;flex-wrap:wrap;white-space:nowrap}
+.nuk{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;align-items:center;column-gap:2px}
+.nuk i{font:normal .62em var(--mono);text-align:right;color:var(--leise);line-height:1}
+.nuk b{grid-row:1/3;grid-column:2;font-weight:700}
+.pkt{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:5px}
+.mev{color:var(--energie)}
+.schritt{grid-column:1/3;display:flex;gap:8px;align-items:center;font:12px var(--mono);color:var(--leise)}
+.schritt u{flex:1;height:6px;border-radius:3px;background:var(--kante);position:relative;overflow:hidden;text-decoration:none}
+.schritt u s{position:absolute;inset:0;background:var(--bedien);transform-origin:left;transform:scaleX(0)}
+@media (max-width:720px){.leiste{left:14px;right:14px;grid-template-columns:1fr}.schritt{grid-column:1}
+  .kasten{top:auto;bottom:210px;transform:none;flex-direction:row;left:14px}.kasten small{display:none}.zaehler{top:54px}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-label="Animation: Zwei Protonen verschmelzen zu Deuterium, Positron und Neutrino"></canvas>
+<div class="kopf"><b>Atomwerk</b><span>Stilprobe · pp-Kette, Schritt 1</span></div>
+<div class="zaehler"><div class="zahl" id="mev">0,00</div><div class="ein">MeV frei geworden</div></div>
+<div class="kasten" aria-label="Baukasten">
+  <button class="b-p" title="Proton">+</button><small>Proton</small>
+  <button class="b-n" title="Neutron"></button><small>Neutron</small>
+  <button class="b-e" title="Elektron">−</button><small>Elektron</small>
+  <button class="b-g" title="Photon">γ</button><small>Photon</small>
+</div>
+<div class="leiste">
+  <div class="satz" id="satz"></div>
+  <div class="gl">
+    <span class="nuk"><i>1</i><i>1</i><b>H</b></span>+
+    <span class="nuk"><i>1</i><i>1</i><b>H</b></span>→
+    <span class="nuk"><i>2</i><i>1</i><b>H</b></span>+
+    <span style="color:#ffd23f">e⁺</span>+
+    <span style="color:#3ee6c1">ν<sub>e</sub></span>+
+    <span class="mev">0,42 MeV</span>
+  </div>
+  <div class="schritt"><span id="nr">1 / 4</span><u><s id="balken"></s></u><span>gemessen · IAEA</span></div>
+</div>
+<script>
+const cv=document.getElementById('c'),g=cv.getContext('2d');
+const ruhig=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,R=20,dpr=1;
+function mass(){dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;R=Math.max(13,Math.min(W,H)*0.036)}
+addEventListener('resize',mass);mass();
+
+// Hintergrund: flache Schichten, feste Zufallswerte
+let saat=7;const zf=()=>(saat=(saat*16807)%2147483647)/2147483647;
+const flecken=Array.from({length:7},(_,i)=>({x:zf(),y:zf(),r:.18+zf()*.28,f:i%2?'#1b1650':'#2a1a66',t:.2+zf()*.5}));
+const sterne=Array.from({length:150},()=>({x:zf(),y:zf(),r:.6+zf()*1.8,t:.15+zf()*.85,p:zf()*6.28}));
+function hintergrund(t){
+  g.fillStyle='#0f1033';g.fillRect(0,0,W,H);
+  for(const f of flecken){g.globalAlpha=.55;g.fillStyle=f.f;g.beginPath();
+    g.ellipse(((f.x+t*.004*f.t)%1.3-.15)*W,f.y*H,f.r*W,f.r*W*.6,0,0,7);g.fill()}
+  g.globalAlpha=1;
+  for(const s of sterne){g.globalAlpha=.25+.55*s.t*(.6+.4*Math.sin(t*1.3+s.p));g.fillStyle=s.t>.7?'#fff4b8':'#a9a8d6';
+    g.beginPath();g.arc(((s.x+t*.006*s.t)%1)*W,s.y*H,s.r*s.t,0,7);g.fill()}
+  g.globalAlpha=1;
+}
+
+// Eine Kugel in Zwei-Ton-Schattierung
+function kugel(x,y,r,hell,dunkel,zeichen,zfarbe){
+  g.save();g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=hell;g.fill();g.clip();
+  g.beginPath();g.arc(x+r*.34,y+r*.38,r*.98,0,7);g.fillStyle=dunkel;g.globalAlpha=.55;g.fill();
+  g.globalAlpha=1;g.beginPath();g.arc(x-r*.12,y-r*.14,r*.9,0,7);g.fillStyle=hell;g.fill();
+  g.globalAlpha=.5;g.fillStyle='#fff';g.beginPath();g.ellipse(x-r*.36,y-r*.42,r*.2,r*.13,-.6,0,7);g.fill();
+  g.restore();
+  if(zeichen){g.fillStyle=zfarbe||'#fff';g.font=`700 ${r*1.05}px Bahnschrift,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText(zeichen,x,y+r*.05)}
+}
+const schein=(x,y,r,f,a)=>{g.globalCompositeOperation='lighter';g.globalAlpha=a;g.fillStyle=f;
+  for(let i=3;i>0;i--){g.beginPath();g.arc(x,y,r*i/3,0,7);g.fill()}g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+
+// Szene: erster Schritt der pp-Kette, danach Zerstrahlung des Positrons
+const A=1.72,DAUER=12,T_STOSS=2.5,T_WANDEL=3.6,T_PLATZ=4.4,T_AN=7.4;
+const saetze=[
+ 'Im Kern der Sonne treffen zwei <em>Protonen</em> aufeinander. Ihre Coulombwall überwinden sie nur durch den <em>Tunneleffekt</em>.',
+ 'Zwei Protonen allein halten nicht zusammen. Fast immer fliegen sie sofort wieder auseinander.',
+ 'Sehr selten wandelt sich genau jetzt ein Proton in ein Neutron um. Dabei entstehen ein <em>Positron</em> und ein <em>Neutrino</em>. Zurück bleibt <em>Deuterium</em>.',
+ 'Das Positron trifft ein Elektron: Beide <em>zerstrahlen</em> zu zwei Photonen. Das Neutrino verlässt die Sonne fast ungehindert.'];
+let letzter=-1,start=performance.now();
+const elS=document.getElementById('satz'),elM=document.getElementById('mev'),elB=document.getElementById('balken'),elN=document.getElementById('nr');
+const weich=x=>x<0?0:x>1?1:x*x*(3-2*x);
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const misch=(a,b,k)=>{const x=hex(a),y=hex(b);return'rgb('+x.map((v,i)=>Math.round(v+(y[i]-v)*k)).join(',')+')'};
+function schrift(txt,x,y,f){g.textAlign='center';g.font=`600 ${Math.max(13,R*.6)}px "Cascadia Mono",Consolas,monospace`;g.fillStyle=f||'#f6f1e7';g.fillText(txt,x,y)}
+function photon(x,y,wx,wy,a){ // Wellenpaket
+  g.save();g.translate(x,y);g.rotate(Math.atan2(wy,wx));schein(0,0,R*1.5,'#fff4b8',a*.12);
+  g.globalAlpha=a;g.strokeStyle='#fff4b8';g.lineWidth=R*.2;g.lineCap='round';g.lineJoin='round';g.beginPath();
+  for(let i=-24;i<=24;i++){const u=i/24,px=u*R*2.2,py=Math.sin(u*12)*R*.55*Math.exp(-u*u*3.2);i===-24?g.moveTo(px,py):g.lineTo(px,py)}
+  g.stroke();g.restore();g.globalAlpha=1}
+function bild(jetzt){
+  const t=ruhig?5.6:((jetzt-start)/1000)%DAUER,zeit=jetzt/1000,cx=W*.46,cy=H*.46,ab=R*A;
+  g.setTransform(dpr,0,0,dpr,0,0);hintergrund(ruhig?0:zeit);
+  const phase=t<T_STOSS?0:t<T_WANDEL?1:t<6.3?2:3;
+  if(phase!==letzter){letzter=phase;elS.innerHTML=saetze[phase];elN.textContent=(phase+1)+' / 4'}
+  elB.style.transform=`scaleX(${t/DAUER})`;
+  const blende=t>DAUER-.8?(DAUER-t)/.8:t<.5?t/.5:1;g.globalAlpha=blende;
+  const nah=weich(t/T_STOSS),weit=Math.min(W*.3,R*11);
+  let d=ab*.5+weit*(1-nah);
+  if(phase===1)d=ab*.5*(1+.14*Math.sin(zeit*24));          // wackelndes Diproton
+  const zit=i=>[Math.sin(zeit*3.1+i*2)*R*.07,Math.cos(zeit*2.6+i*1.7)*R*.07];
+  const a=[cx-d+zit(0)[0],cy+zit(0)[1]],b=[cx+d+zit(1)[0],cy+zit(1)[1]];
+  // Coulombwall
+  if(phase===0&&nah>.4){const k=(nah-.4)/.6;g.lineCap='round';
+    for(const[x,s]of[[a[0],1],[b[0],-1]])for(let j=0;j<3;j++){g.strokeStyle='#ff9a3c';g.globalAlpha=blende*k*(.5-j*.14);g.lineWidth=R*.22;
+      g.beginPath();g.arc(x,cy,R*(1.9+j*.7)+Math.sin(zeit*5+j)*R*.08,s>0?-1:Math.PI-1,s>0?1:Math.PI+1);g.stroke()}
+    g.globalAlpha=blende}
+  // Kern
+  const um=weich((t-T_WANDEL)/.6);                           // Proton -> Neutron
+  if(t>=T_WANDEL)schein(cx,cy,R*3.6,'#ffd23f',blende*.06);
+  kugel(a[0],a[1],R,'#ff5a5f','#c22f45','+');
+  kugel(b[0],b[1],R,misch('#ff5a5f','#8fa3c8',um),misch('#c22f45','#566a96',um),um<.5?'+':'');
+  // W-Boson als kurzlebige Blase
+  const s=weich((t-T_WANDEL)/(T_PLATZ-T_WANDEL)),wx=cx+R*1.2+s*R*3.2,wy=cy-R*.6-s*R*3;
+  if(t>=T_WANDEL&&t<T_PLATZ){const r=R*(.35+.6*s)*(1+.08*Math.sin(zeit*30));schein(wx,wy,r*2.4,'#e056fd',blende*.14);
+    g.globalAlpha=blende*.85;g.fillStyle='#e056fd';g.beginPath();g.arc(wx,wy,r,0,7);g.fill();
+    g.globalAlpha=blende;g.fillStyle='#fff';g.font=`700 ${r*.9}px Bahnschrift,sans-serif`;g.textAlign='center';g.textBaseline='middle';g.fillText('W⁺',wx,wy);g.textBaseline='alphabetic';
+    schrift('W-Boson',wx,wy-r-R*.5,'#e9a6ff')}
+  const pl=t-T_PLATZ;
+  if(pl>0&&pl<.5&&!ruhig){g.globalAlpha=blende*(1-pl/.5);g.strokeStyle='#e056fd';g.lineWidth=R*.2;g.beginPath();g.arc(wx,wy,R*(1+pl*5),0,7);g.stroke();g.globalAlpha=blende}
+  // Neutrino: winziger Geist-Punkt, fliegt geradeaus davon
+  if(pl>0){const nx=wx+pl*R*7.5,ny=wy-pl*R*4.2;
+    g.setLineDash([R*.25,R*.35]);g.strokeStyle='#3ee6c1';g.globalAlpha=blende*.35;g.lineWidth=R*.1;g.beginPath();g.moveTo(wx,wy);g.lineTo(nx,ny);g.stroke();g.setLineDash([]);
+    schein(nx,ny,R*.9,'#3ee6c1',blende*.1);g.globalAlpha=blende*.6;g.fillStyle='#3ee6c1';g.beginPath();g.arc(nx,ny,R*.3,0,7);g.fill();g.globalAlpha=blende;
+    if(pl<3.2)schrift('Neutrino',nx,ny-R*.8,'#3ee6c1')}
+  // Positron und Elektron
+  const P=[cx+R*8,cy+R*2.2];
+  if(pl>0&&t<T_AN){const k=weich(pl/(T_AN-T_PLATZ)),px=wx+(P[0]-R*.5-wx)*k,py=wy+(P[1]-wy)*k+Math.sin(k*3.14)*R*1.5;
+    for(let j=1;j<6;j++){g.globalAlpha=blende*.25*(1-j/6);g.fillStyle='#ffd23f';g.beginPath();g.arc(px-(P[0]-wx)*.012*j,py-(P[1]-wy)*.02*j,R*.4*(1-j/8),0,7);g.fill()}
+    g.globalAlpha=blende;kugel(px,py,R*.48,'#ffd23f','#e0a400','+','#d6293a');
+    if(pl<2.4)schrift('Positron',px,py+R*1.4,'#ffd23f')}
+  if(t>5.2&&t<T_AN){const k=weich((t-5.2)/(T_AN-5.2)),ex=W+R+(P[0]+R*.5-W-R)*k;
+    kugel(ex,P[1],R*.48,'#ffd23f','#e0a400','−','#5a4300');if(k>.3)schrift('Elektron',ex+R*.2,P[1]+R*1.4,'#ffd23f')}
+  // Zerstrahlung
+  const an=t-T_AN;
+  if(an>0){if(an<.6&&!ruhig){g.globalCompositeOperation='lighter';g.globalAlpha=(1-an/.6)*.8;g.fillStyle='#fff4b8';g.beginPath();g.arc(P[0],P[1],R*(1+an*9),0,7);g.fill();g.globalCompositeOperation='source-over'}
+    const wi=-.5+Math.floor((jetzt-start)/1000/DAUER)*2.399,w=[Math.cos(wi),Math.sin(wi)],v=an*R*5.5+R; // Achse zufaellig, Photonen immer entgegengesetzt
+    photon(P[0]+w[0]*v,P[1]+w[1]*v,w[0],w[1],blende);photon(P[0]-w[0]*v,P[1]-w[1]*v,-w[0],-w[1],blende);
+    if(an<3)schrift('2 Photonen · je 0,511 MeV',P[0],P[1]+R*4.6,'#fff4b8')}
+  // Beschriftung Kern
+  g.globalAlpha=blende;
+  if(phase===0){schrift('Proton',a[0],cy+R*2.4);schrift('Proton',b[0],cy+R*2.4)}
+  else if(phase===1)schrift('zwei Protonen, nicht gebunden',cx,cy+R*2.4);
+  else schrift('Deuterium',cx,cy+R*2.4);
+  g.globalAlpha=1;
+  elM.textContent=(.42*weich(pl/1)+1.02*weich(an/1)).toFixed(2).replace('.',',');
+  if(!ruhig)requestAnimationFrame(bild);
+}
+requestAnimationFrame(bild);
+</script>
+</body>
+</html>

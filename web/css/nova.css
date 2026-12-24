@@ -1,0 +1,90 @@
+/* Atomwerk Spielwiese: Supernova (r-/s-Prozess) und Radiokarbon-Labor (web/js/nova.js) */
+.nova{position:fixed;left:108px;right:298px;top:74px;bottom:176px;z-index:3;background:#121341;border-radius:28px;box-shadow:0 0 0 2px var(--kante),0 30px 80px -40px #000;
+  padding:16px 18px 12px;color:var(--creme);overflow:hidden;--gold:#ffc857}
+.nova.nv{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(150px,1.3fr) minmax(110px,1fr) auto;gap:9px 16px}
+.nova.nv>*{grid-column:1/-1}.nova.nv>.nv-zahlen{grid-column:1}.nova.nv>.nv-modell{grid-column:2;align-self:start;max-width:260px}
+.nv-modell[open]{position:absolute;right:18px;bottom:12px;max-width:min(520px,80%);background:#22246a;border-radius:16px;padding:10px 12px;z-index:4;box-shadow:0 0 0 2px var(--kante)}
+.nv-kopf{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding-right:132px}
+.nv-titel small{display:block;font:600 11px var(--mono);color:var(--leise);letter-spacing:.02em}
+.nv-titel h2{font:700 clamp(22px,2.5vw,36px)/1 var(--rund);letter-spacing:-.035em;margin-top:4px}
+.nv-uhr{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nv-uhr b{display:block;font:700 clamp(18px,1.9vw,28px)/1 var(--mono);letter-spacing:-.03em;color:var(--gold)}
+.c14 .nv-uhr b{color:var(--creme)}
+.nv-uhr span{font:600 11px var(--mono);color:var(--leise)}
+.nv-blick{position:absolute;top:14px;right:16px}
+.nv-bedien{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:#191a4a;border-radius:18px;padding:8px 12px}
+.nv-modus button{font-size:12px;padding:5px 11px}
+.nv-r{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:0 8px;flex:1 1 170px;min-width:0;font:600 11.5px var(--text);color:var(--leise)}
+.nv-r span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nv-r input{grid-column:1/-1;min-width:60px;margin:4px 0 2px}
+.nv-r b{font:700 12.5px var(--mono);color:var(--creme);white-space:nowrap;text-align:right}
+.nv-r input:disabled{opacity:.35}
+.nv-knoepfe{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.nv-knoepfe b{font:600 12px var(--mono);color:var(--leise)}
+.nv-karte{position:relative;min-height:0;background:#0f1033;border-radius:18px;overflow:hidden}
+.nv-karte canvas,.nv-kurve canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.nv-leg{position:absolute;left:44px;bottom:6px;display:flex;flex-wrap:wrap;gap:4px 12px;font:600 10px var(--mono);color:var(--leise);pointer-events:none}
+.nv-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.l-tal{background:var(--creme)}.l-netz{background:#1d1f58;box-shadow:0 0 0 1px #34378a}.l-mess{background:#2b2e7a}.l-y{background:linear-gradient(90deg,#8fa3c8,#ff9a3c,#ffc857)}
+.nv-tip{position:absolute;z-index:2;background:#22246a;border-radius:12px;padding:7px 10px;font:12px/1.35 var(--text);box-shadow:0 0 0 1.5px var(--kante);pointer-events:none;min-width:150px}
+.nv-tip b{font:700 15px var(--rund)}.nv-tip i{font-style:normal;font:600 10px var(--mono);color:var(--bedien)}.nv-tip i.m{color:var(--warn)}
+.nv-unten{display:grid;grid-template-columns:minmax(0,1fr) clamp(150px,16vw,220px);gap:10px;min-height:0}
+.nv-kurve{position:relative;background:#0f1033;border-radius:18px;overflow:hidden;min-height:0}
+.nv-au{position:relative;border-radius:18px;background:#191a4a;box-shadow:inset 0 0 0 2px rgba(255,200,87,.35);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:10px 12px;
+  transition:background .6s var(--feder),color .4s}
+.nv-au b{position:absolute;right:-6px;top:-18px;font:800 clamp(78px,9vw,132px)/1 var(--rund);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:2px var(--gold);transition:color .6s}
+.nv-au-z{position:absolute;left:12px;top:10px;font:700 12px var(--mono);color:var(--gold)}
+.nv-au em{font:700 clamp(24px,2.4vw,34px)/1 var(--mono);font-style:normal;letter-spacing:-.03em;position:relative}
+.nv-au small{font:600 10.5px/1.25 var(--text);color:var(--leise);position:relative;margin-top:3px}
+.nv-au.da{background:var(--gold);color:#2a1a00;box-shadow:none}
+.nv-au.da b{color:#2a1a00;-webkit-text-stroke:0}.nv-au.da .nv-au-z,.nv-au.da small{color:#5a3d00}
+.nv-zahlen{display:flex;flex-wrap:wrap;gap:4px 18px;font-variant-numeric:tabular-nums}
+.nv-zahlen div{display:flex;gap:6px;align-items:baseline}
+.nv-zahlen dt{font:600 10.5px var(--text);color:var(--leise)}.nv-zahlen dd{font:700 12.5px var(--mono)}
+.nv-zahlen .ok{color:var(--bedien)}.nv-zahlen .falsch{color:var(--proton)}
+.nv-modell{font:12px/1.4 var(--text);color:var(--leise)}
+.nv-modell summary{cursor:pointer;font:600 11.5px var(--mono);color:var(--bedien);list-style:none}
+.nv-modell summary::before{content:"+ "}.nv-modell[open] summary::before{content:"− "}
+.nv-modell p{margin-top:5px;max-height:220px;overflow-y:auto}.nv-modell b{color:var(--creme)}
+.nova sup{font-size:.68em;vertical-align:.5em;line-height:0}
+/* Kammer ansehen: Panel bis auf den Knopf weg */
+body.nv-kammer .nova{background:transparent;box-shadow:none;pointer-events:none}
+body.nv-kammer .nova>*:not(.nv-blick){visibility:hidden}
+body.nv-kammer .nv-blick{pointer-events:auto}
+
+/* Radiokarbon */
+.nova.c14{left:max(108px,calc(100% - 298px - 620px));display:flex;flex-direction:column;gap:10px;overflow-y:auto}
+.c14-gl{display:flex;flex-wrap:wrap;gap:6px 18px;font:600 14px var(--mono)}
+.c14-gl em{font-style:normal;color:var(--energie);font-size:12px}
+.c14-mess,.c14-zf{display:flex;flex-direction:column;gap:9px}
+.c14-proben button{font-size:12px;padding:5px 10px}
+.c14-probe{font:13px/1.4 var(--text);color:var(--leise)}.c14-probe b{color:var(--creme)}
+.c14-rohr{position:relative;height:92px;background:#0f1033;border-radius:18px;overflow:hidden}
+.c14-rohr canvas{position:absolute;inset:0;width:100%;height:100%}
+.c14-zaehler{position:absolute;right:20px;top:50%;transform:translateY(-50%);text-align:right;pointer-events:none}
+.c14-zaehler b{display:block;font:700 34px/1 var(--mono);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.c14-zaehler span{font:600 10.5px var(--mono);color:var(--leise)}
+.c14-erg .leise{font:12.5px/1.4 var(--text);color:var(--leise)}
+.c14-rech{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 14px;background:#191a4a;border-radius:16px;padding:10px 12px}
+.c14-rech dt{font:600 10.5px var(--text);color:var(--leise)}.c14-rech dd{font:700 14px var(--mono);font-variant-numeric:tabular-nums}
+.c14-rech dd.c14-alter{font-size:20px;color:var(--bedien);letter-spacing:-.02em}
+.c14-wahr{margin-top:6px;font:13px/1.4 var(--text)}.c14-wahr b{color:var(--gold)}
+.c14-kurve{width:100%;height:150px;flex:none;background:#0f1033;border-radius:18px;display:block}
+.c14-zf p{font:13px/1.4 var(--text);color:var(--leise)}
+.c14-zf canvas{width:100%;height:230px;background:#0f1033;border-radius:18px;display:block}
+
+@media (max-width:1100px) and (min-width:761px){.nova{right:16px}.nova.c14{left:108px}body.im-nova .rechts,body.im-c14 .rechts{display:none}}
+@media (max-width:760px){
+  .nova,.nova.c14{left:8px;right:8px;top:104px;bottom:186px;padding:12px;border-radius:22px;overflow-y:auto;overflow-x:hidden}
+  .nova.nv{display:flex;flex-direction:column;gap:9px}.nv-modell[open]{position:static;max-width:none}
+  body.im-nova .rechts,body.im-c14 .rechts,body.im-nova .kasten,body.im-c14 .kasten{display:none}
+  .nv-kopf{padding-right:0;flex-wrap:wrap}.nv-blick{position:static;align-self:flex-start;order:-1}
+  .nv-karte{height:230px;flex:none}.nv-unten{grid-template-columns:minmax(0,1fr);flex:none}.nv-kurve{height:170px}
+  .nv-au{height:96px}.nv-au b{font-size:84px}
+  .nv-r{flex-basis:100%}.c14-rech{grid-template-columns:minmax(0,1fr)}
+  .c14-gl{font-size:13px}
+}
+@media (max-height:820px) and (min-width:761px){.nv-titel small{display:none}.nv-titel h2{font-size:24px}.nova{padding:12px 14px 10px}.nv-bedien{padding:6px 10px}}
+@media (prefers-reduced-motion:reduce){.nv-au,.nv-au b{transition:none}}
+.c14 .nv-r{flex:none}
+.c14 .nv-kopf{padding-right:132px}
+body.im-nova .kette,body.im-c14 .kette{display:none}
