@@ -1,0 +1,50 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # One job per test file: the full suite takes about 15 minutes in one go.
+  kern:
+    name: kern (${{ matrix.part }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { part: unit, args: "--lib" }
+          - { part: beschleuniger, args: "--test beschleuniger" }
+          - { part: optik, args: "--test optik" }
+          - { part: pruefung, args: "--test pruefung" }
+          - { part: radar, args: "--test radar" }
+          - { part: stress, args: "--test stress" }
+          - { part: wanne, args: "--test wanne" }
+          - { part: wellen, args: "--test wellen" }
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal
+      - run: cargo test -p kern --release --locked ${{ matrix.args }}
+
+  build:
+    name: wasm and interface
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --target wasm32-unknown-unknown
+      - run: cargo build -p atomwerk_wasm --release --locked --target wasm32-unknown-unknown
+      - name: Check the JavaScript syntax
+        run: |
+          for f in web/js/*.js; do
+            node --input-type=module --check < "$f" || { echo "::error file=$f::syntax error"; exit 1; }
+          done
