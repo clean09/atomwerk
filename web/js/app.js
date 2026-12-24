@@ -432,6 +432,13 @@ function kastenBauen(extra) {
       if (Math.hypot(ev.clientX - b.x0, ev.clientY - b.y0) > 30) { setzeWerkzeug(art, name, true); setzen(art, ev.clientX, ev.clientY); }
       else setzeWerkzeug(A.werkzeug && JSON.stringify(A.werkzeug) === JSON.stringify(art) ? null : art, name, true);
     });
+    // Tastatur: Enter/Leertaste lösen click mit detail 0 aus (Maus/Touch: detail >= 1, schon oben behandelt)
+    b.addEventListener('click', ev => {
+      if (ev.detail !== 0) return;
+      setzeWerkzeug(A.werkzeug && JSON.stringify(A.werkzeug) === JSON.stringify(art) ? null : art, name, true);
+      // kastenBauen() baut die Knöpfe neu: Fokus auf denselben Baustein zurückholen
+      for (const nb of el.children) if (JSON.stringify(nb.art) === JSON.stringify(art)) nb.focus();
+    });
   }
 }
 // ---------- Erklaerfenster ----------
@@ -503,7 +510,8 @@ addEventListener('keydown', ev => {
   if (ev.target.closest?.('input,select,textarea') || document.body.classList.contains('im-labor') || document.body.classList.contains('im-spektrum')) return;
   if (ev.key === 'Escape') { if (!$('tafel').hidden) schliesseTafel(); else setzeWerkzeug(null); }
   if ((ev.key === 'Delete' || ev.key === 'Backspace') && A.auswahl != null) { A.k.entferne(A.auswahl); A.auswahl = null; $('steckbrief').hidden = true; }
-  if (ev.key === ' ') { ev.preventDefault(); pause(); }
+  // Leertaste auf einem Knopf drueckt den Knopf (Browser-Verhalten), statt zu pausieren
+  if (ev.key === ' ' && !ev.target.closest?.('button')) { ev.preventDefault(); pause(); }
 });
 
 // ---------- Regler ----------
