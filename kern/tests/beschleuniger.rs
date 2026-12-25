@@ -242,3 +242,41 @@ fn neun_r_messung() {
     println!("R gemessen bei 5 GeV: {r:.3} ± {f:.3} (Rechnung {:.3}); {} Hadronen, {} μμ", r_verhaeltnis(5.0), p.n_had, p.n_mumu);
     assert!((r - r_verhaeltnis(5.0)).abs() < 3.5 * f);
 }
+
+// (10) σ_tot und σ_el am LHC
+#[test]
+fn zehn_pp_wirkungsquerschnitte() {
+    // ATLAS: arXiv:1408.5778 (7 TeV), arXiv:2207.12246 (13 TeV).
+    // 2 % Spielraum fuer den Fit, etwas mehr als die jeweilige Messunsicherheit.
+    for (w, messwert) in [(7_000.0, 95.35), (13_000.0, 104.7)] {
+        let total_mb = sigma_pp_tot(w, false) / 1e6; // nb → mb
+        assert!(
+            (total_mb / messwert - 1.0).abs() < 0.02,
+            "σ_tot bei {w} GeV: {total_mb} mb, ATLAS: {messwert} mb"
+        );
+    }
+
+    // ATLAS bei 7 TeV (arXiv:1408.5778): σ_el/σ_tot = 0,252 ± 0,004.
+    // Die vereinfachte Interpolation darf um 1,5 Prozentpunkte abweichen.
+    let anteil = elastisch_anteil(7_000.0);
+    assert!((anteil - 0.252).abs() < 0.015, "σ_el/σ_tot bei 7 TeV: {anteil}");
+
+    // TOTEM bei 13 TeV (arXiv:1712.06153): σ_el = 31,0 ± 1,7 mb.
+    let elastisch_mb = sigma_pp_tot(13_000.0, false) / 1e6 * elastisch_anteil(13_000.0);
+    assert!((elastisch_mb - 31.0).abs() < 1.7, "σ_el bei 13 TeV: {elastisch_mb} mb");
+}
+
+// (11) Unter 5 GeV bleibt der Fit konstant. Der Unterschied pp̄ − pp nimmt mit der Energie ab.
+#[test]
+fn elf_pp_und_antiprotonen() {
+    for anti in [false, true] {
+        let bei_fuenf = sigma_pp_tot(5.0, anti);
+        assert_eq!(sigma_pp_tot(3.0, anti), bei_fuenf);
+        assert_eq!(sigma_pp_tot(4.99, anti), bei_fuenf);
+        assert_ne!(sigma_pp_tot(5.01, anti), bei_fuenf);
+    }
+    assert!(sigma_pp_tot(5.0, true) > sigma_pp_tot(5.0, false));
+    let pp = sigma_pp_tot(13_000.0, false);
+    let p_pbar = sigma_pp_tot(13_000.0, true);
+    assert!((p_pbar / pp - 1.0).abs() < 0.001, "pp: {pp} nb, pp̄: {p_pbar} nb");
+}
